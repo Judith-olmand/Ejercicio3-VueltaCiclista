@@ -20,6 +20,7 @@ public class Main {
                 System.out.println("2. Mostrar la clasificación por equipo.");
                 System.out.println("3. Mostrar las 3 carreras mas largas.");
                 System.out.println("4. Mostrar las carreras mas largas que la media.");
+                System.out.println("0. Salir.");
                 try {
                     opcion = sc.nextInt();
                     sc.nextLine();
@@ -40,6 +41,9 @@ public class Main {
                         break;
                     case 4:
                         RankingEtapas.masLargasQueMedia(conn);
+                        break;
+                    case 0:
+                        System.out.println("Hasta pronto!");
                         break;
                     default:
                         System.out.println("Opción no válida");
