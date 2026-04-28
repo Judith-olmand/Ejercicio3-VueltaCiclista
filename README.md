@@ -1,6 +1,3 @@
-Este proyecto es más avanzado, ya que integra Java con bases de datos (JDBC). Aquí tienes el README.md siguiendo el estilo directo que hemos definido:
-
-
 
 Sistema de Clasificación de Ciclismo (JDBC)
 
