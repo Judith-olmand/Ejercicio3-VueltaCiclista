@@ -12,9 +12,18 @@ public class ClasificacionEquipos {
                     "GROUP BY E.NOMBRE, PAIS\n" +
                     "ORDER BY SUM(PUNTOS) DESC";
             ResultSet rs = st.executeQuery(consulta);
+            /**
+             * Muestro los resultados en formato tabla
+             * estableciendo un ancho de campo que será llenado con espacios
+             * en blanco. - Alineado a la izquierda
+             * %n salto de linea
+             */
             System.out.printf("%-35s %-20s %-10s%n", "EQUIPO", "PAIS", "PUNTOS");
             System.out.println("-".repeat(75));
             while (rs.next()) {
+                /**
+                 * Muestro los resultados sin añadirlos a ninguna variable
+                 */
                 System.out.printf("%-35s %-20s %-10d%n",
                         rs.getString(1),
                         rs.getString(2),

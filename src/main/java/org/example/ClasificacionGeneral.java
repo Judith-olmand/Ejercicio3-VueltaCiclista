@@ -13,8 +13,17 @@ public class ClasificacionGeneral {
                     "ORDER BY SUM(PUNTOS) DESC\n" +
                     "FETCH FIRST 10 ROW ONLY";
             ResultSet rs = st.executeQuery(consulta);
+            /**
+             * Muestro los resultados en formato tabla
+             * estableciendo un ancho de campo que será llenado con espacios
+             * en blanco. - Alineado a la izquierda
+             * %n salto de linea
+             */
             System.out.printf("%-20s %-30s %-10s%n", "CICLISTA", "EQUIPO", "PUNTOS");
             System.out.println("-".repeat(75));
+            /**
+             * Muestro los resultados sin añadirlos a ninguna variable
+             */
             while (rs.next()) {
                 System.out.printf("%-20s %-30s %-10d%n",
                         rs.getString(1),
