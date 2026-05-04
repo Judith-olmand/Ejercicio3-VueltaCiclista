@@ -9,12 +9,18 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
+        /**
+         * Conexión mediante Maven
+         */
         try (Connection conn = DriverManager.getConnection(
                 DBConfig.getUrl(),
                 DBConfig.getUser(),
                 DBConfig.getPassword())) {
             int opcion = -1;
             do {
+                /**
+                 * Menú en bucle hasta que se pulse la opción 0
+                 */
                 System.out.println("Elija una opción");
                 System.out.println("1. Mostrar la clasificación por ciclista.");
                 System.out.println("2. Mostrar la clasificación por equipo.");
@@ -24,11 +30,18 @@ public class Main {
                 try {
                     opcion = sc.nextInt();
                     sc.nextLine();
+                /**
+                 * Si opción no es numérico lanza la excepción
+                 */
                 }catch (InputMismatchException e) {
                     System.out.println("La opción ha de ser un número.");
                     sc.nextLine();
                 }
 
+                /**
+                 * Cada opción llama a al metodo de la clase correspondiente
+                 * y pasa por parámetro la conexión
+                 */
                 switch (opcion) {
                     case 1:
                         ClasificacionGeneral.porCiclista(conn);
@@ -50,7 +63,9 @@ public class Main {
                         break;
                 }
             }while (opcion != 0);
-
+        /**
+         * Si hay algún error en la conexión lanza esta excepción
+         */
         } catch (SQLException e) {
             System.out.println("Error al conectar: " + e.getMessage());
         }
